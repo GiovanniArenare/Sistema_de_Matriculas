@@ -2,9 +2,15 @@ package com.example.backend.model;
 
 import java.time.LocalDateTime;
 
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+@Document(collection = "notificacoes_cobranca")
 public class NotificacaoCobranca {
 
+    @Id
     private String id;
+
     private String alunoId;
     private String semestre;
     private LocalDateTime dataEnvio;
@@ -14,6 +20,17 @@ public class NotificacaoCobranca {
     }
 
     public NotificacaoCobranca(String id, String alunoId, String semestre) {
+
+        if (alunoId == null || alunoId.isBlank()) {
+            throw new IllegalArgumentException(
+                    "O aluno é obrigatório.");
+        }
+
+        if (semestre == null || semestre.isBlank()) {
+            throw new IllegalArgumentException(
+                    "O semestre é obrigatório.");
+        }
+
         this.id = id;
         this.alunoId = alunoId;
         this.semestre = semestre;
@@ -21,9 +38,14 @@ public class NotificacaoCobranca {
     }
 
     public void enviar() {
-        throw new UnsupportedOperationException(
-            "Método ainda não implementado"
-        );
+
+        if ("ENVIADA".equals(status)) {
+            throw new IllegalStateException(
+                    "A notificação já foi enviada.");
+        }
+
+        this.dataEnvio = LocalDateTime.now();
+        this.status = "ENVIADA";
     }
 
     public String getId() {

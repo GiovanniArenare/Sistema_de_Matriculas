@@ -9,18 +9,12 @@ import com.example.backend.model.enums.StatusMatricula;
 import com.example.backend.model.enums.StatusOferta;
 import com.example.backend.model.enums.TipoMatricula;
 
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.TimeUnit;
-
-import org.springframework.dao.DuplicateKeyException;
-
 import com.example.backend.repository.MatriculaRepository;
 import com.example.backend.repository.NotificacaoCobrancaRepository;
 import com.example.backend.repository.OfertaDisciplinaRepository;
 import com.example.backend.repository.PeriodoMatriculaRepository;
+
+import com.mongodb.MongoException;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -28,14 +22,22 @@ import org.junit.jupiter.api.Test;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.dao.DuplicateKeyException;
+import org.springframework.dao.ConcurrencyFailureException;
+
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import org.springframework.transaction.PlatformTransactionManager;
-import org.springframework.transaction.support.TransactionTemplate;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -86,6 +88,7 @@ class CobrancaIntegracaoTest {
     void limpar() {
 
         if (semestre != null) {
+
             cobrancaRepository.deleteAll(
                     cobrancaRepository.findBySemestre(semestre));
         }
@@ -95,6 +98,7 @@ class CobrancaIntegracaoTest {
         ofertaRepository.deleteAllById(ofertaIds);
 
         if (periodoId != null) {
+
             periodoRepository.deleteById(periodoId);
         }
     }
@@ -126,6 +130,7 @@ class CobrancaIntegracaoTest {
                 TipoMatricula.PRIMEIRA_OPCAO);
 
         if (cancelada) {
+
             matricula.cancelar();
         }
 
@@ -147,7 +152,8 @@ class CobrancaIntegracaoTest {
 
         periodoService.encerrar(periodoId);
 
-        List<NotificacaoCobranca> notificacoes = cobrancaRepository.findBySemestre(semestre);
+        List<NotificacaoCobranca> notificacoes =
+                cobrancaRepository.findBySemestre(semestre);
 
         assertEquals(3, notificacoes.size());
 
@@ -195,9 +201,11 @@ class CobrancaIntegracaoTest {
 
         OfertaDisciplina oferta = criarOferta(2);
 
-        Matricula matricula1 = criarMatricula("aluno-1", oferta, false);
+        Matricula matricula1 =
+                criarMatricula("aluno-1", oferta, false);
 
-        Matricula matricula2 = criarMatricula("aluno-2", oferta, false);
+        Matricula matricula2 =
+                criarMatricula("aluno-2", oferta, false);
 
         periodoService.encerrar(periodoId);
 
@@ -225,7 +233,8 @@ class CobrancaIntegracaoTest {
         criarMatricula("aluno-2", oferta, false);
         criarMatricula("aluno-3", oferta, false);
 
-        Matricula cancelada = criarMatricula("aluno-4", oferta, true);
+        Matricula cancelada =
+                criarMatricula("aluno-4", oferta, true);
 
         periodoService.encerrar(periodoId);
 
@@ -268,13 +277,15 @@ class CobrancaIntegracaoTest {
 
         cobrancaService.receberInscricao("aluno-1", semestre);
 
-        NotificacaoCobranca original = cobrancaRepository.findByAlunoIdAndSemestre(
-                "aluno-1", semestre).get(0);
+        NotificacaoCobranca original =
+                cobrancaRepository.findByAlunoIdAndSemestre(
+                        "aluno-1", semestre).get(0);
 
         cobrancaService.receberInscricao("aluno-1", semestre);
 
-        List<NotificacaoCobranca> notificacoes = cobrancaRepository.findByAlunoIdAndSemestre(
-                "aluno-1", semestre);
+        List<NotificacaoCobranca> notificacoes =
+                cobrancaRepository.findByAlunoIdAndSemestre(
+                        "aluno-1", semestre);
 
         assertEquals(1, notificacoes.size());
 
@@ -322,7 +333,8 @@ class CobrancaIntegracaoTest {
     @Test
     void deveDesfazerNotificacaoQuandoTransacaoFalhar() {
 
-        TransactionTemplate transaction = new TransactionTemplate(transactionManager);
+        TransactionTemplate transaction =
+                new TransactionTemplate(transactionManager);
 
         assertThrows(IllegalStateException.class, () -> {
 
@@ -351,7 +363,8 @@ class CobrancaIntegracaoTest {
     @Test
     void naoDeveDuplicarNotificacoesSimultaneas() throws Exception {
 
-        ExecutorService executor = Executors.newFixedThreadPool(2);
+        ExecutorService executor =
+                Executors.newFixedThreadPool(2);
 
         CountDownLatch inicio = new CountDownLatch(1);
 
@@ -362,12 +375,14 @@ class CobrancaIntegracaoTest {
                 inicio.await();
 
                 try {
+
                     cobrancaService.receberInscricao(
                             "aluno-1", semestre);
 
                     return true;
 
                 } catch (DuplicateKeyException e) {
+
                     return false;
                 }
             });
@@ -377,12 +392,14 @@ class CobrancaIntegracaoTest {
                 inicio.await();
 
                 try {
+
                     cobrancaService.receberInscricao(
                             "aluno-1", semestre);
 
                     return true;
 
                 } catch (DuplicateKeyException e) {
+
                     return false;
                 }
             });
@@ -390,8 +407,11 @@ class CobrancaIntegracaoTest {
             // Liberar as duas chamadas simultaneamente
             inicio.countDown();
 
-            boolean resultado1 = primeira.get(30, TimeUnit.SECONDS);
-            boolean resultado2 = segunda.get(30, TimeUnit.SECONDS);
+            boolean resultado1 =
+                    primeira.get(30, TimeUnit.SECONDS);
+
+            boolean resultado2 =
+                    segunda.get(30, TimeUnit.SECONDS);
 
             assertTrue(resultado1 || resultado2);
 
@@ -401,7 +421,158 @@ class CobrancaIntegracaoTest {
                             "aluno-1", semestre).size());
 
         } finally {
+
             executor.shutdownNow();
+        }
+    }
+
+    @Test
+    void naoDeveEncerrarPeriodoSimultaneamente() throws Exception {
+
+        OfertaDisciplina oferta = criarOferta(3);
+
+        criarMatricula("aluno-1", oferta, false);
+        criarMatricula("aluno-2", oferta, false);
+        criarMatricula("aluno-3", oferta, false);
+
+        ExecutorService executor =
+                Executors.newFixedThreadPool(2);
+
+        CountDownLatch preparados = new CountDownLatch(2);
+        CountDownLatch inicio = new CountDownLatch(1);
+
+        try {
+
+            Future<Boolean> primeira = executor.submit(() -> {
+
+                preparados.countDown();
+                inicio.await();
+
+                return tentarEncerrarPeriodo();
+            });
+
+            Future<Boolean> segunda = executor.submit(() -> {
+
+                preparados.countDown();
+                inicio.await();
+
+                return tentarEncerrarPeriodo();
+            });
+
+            // Aguardar as duas threads estarem preparadas
+            assertTrue(
+                    preparados.await(10, TimeUnit.SECONDS));
+
+            // Liberar as duas operações
+            inicio.countDown();
+
+            boolean resultado1 =
+                    primeira.get(30, TimeUnit.SECONDS);
+
+            boolean resultado2 =
+                    segunda.get(30, TimeUnit.SECONDS);
+
+            // Apenas um encerramento deve ser bem-sucedido
+            assertNotEquals(resultado1, resultado2);
+
+            // O período deve estar encerrado
+            PeriodoMatricula periodoAtualizado =
+                    periodoRepository.findById(periodoId)
+                            .orElseThrow();
+
+            assertTrue(periodoAtualizado.isEncerrado());
+
+            // A oferta deve permanecer ativa
+            OfertaDisciplina ofertaAtualizada =
+                    ofertaRepository.findById(oferta.getId())
+                            .orElseThrow();
+
+            assertEquals(
+                    StatusOferta.ATIVA,
+                    ofertaAtualizada.getStatus());
+
+            assertEquals(
+                    3,
+                    ofertaAtualizada.getQuantidadeMatriculados());
+
+            // As matrículas devem permanecer válidas
+            for (String matriculaId : matriculaIds) {
+
+                Matricula matricula =
+                        matriculaRepository.findById(matriculaId)
+                                .orElseThrow();
+
+                assertEquals(
+                        StatusMatricula.INSCRITA,
+                        matricula.getStatus());
+            }
+
+            // Devem existir exatamente três notificações
+            assertEquals(
+                    3,
+                    cobrancaRepository.findBySemestre(semestre)
+                            .size());
+
+            // Cada aluno deve receber apenas uma notificação
+            for (int i = 1; i <= 3; i++) {
+
+                assertEquals(
+                        1,
+                        cobrancaRepository.findByAlunoIdAndSemestre(
+                                "aluno-" + i,
+                                semestre).size());
+            }
+
+        } finally {
+
+            inicio.countDown();
+
+            executor.shutdownNow();
+
+            assertTrue(
+                    executor.awaitTermination(
+                            30, TimeUnit.SECONDS));
+        }
+    }
+
+    private boolean tentarEncerrarPeriodo() {
+
+        try {
+
+            periodoService.encerrar(periodoId);
+
+            return true;
+
+        } catch (IllegalStateException e) {
+
+            if ("O período de matrícula já está encerrado."
+                    .equals(e.getMessage())) {
+
+                return false;
+            }
+
+            throw e;
+
+        } catch (ConcurrencyFailureException e) {
+
+            return false;
+
+        } catch (RuntimeException e) {
+
+            Throwable causa = e;
+
+            while (causa != null) {
+
+                if (causa instanceof MongoException mongoException
+                        && mongoException.getCode() == 112) {
+
+                    return false;
+                }
+
+                causa = causa.getCause();
+            }
+
+            throw e;
         }
     }
 }

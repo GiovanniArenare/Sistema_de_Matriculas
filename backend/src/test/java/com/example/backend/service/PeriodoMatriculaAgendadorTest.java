@@ -1,4 +1,3 @@
-
 package com.example.backend.service;
 
 import com.example.backend.model.PeriodoMatricula;
@@ -50,109 +49,143 @@ class PeriodoMatriculaAgendadorTest {
                 .encerrar("periodo-teste");
     }
 
+    @Test
+    void naoDeveEncerrarPeriodoQueAindaNaoTerminou() {
 
-@Test
-void naoDeveEncerrarPeriodoQueAindaNaoTerminou() {
+        LocalDateTime agora = LocalDateTime.of(
+                2026, 11, 17, 12, 0
+        );
 
-    LocalDateTime agora = LocalDateTime.of(
-            2026, 11, 17, 12, 0
-    );
+        PeriodoMatricula periodo = new PeriodoMatricula(
+                "TESTE-PERIODO-FUTURO",
+                agora.minusDays(1),
+                agora.plusDays(8)
+        );
 
-    PeriodoMatricula periodo = new PeriodoMatricula(
-            "TESTE-PERIODO-FUTURO",
-            agora.minusDays(1),
-            agora.plusDays(8)
-    );
+        periodo.setId("periodo-futuro");
 
-    periodo.setId("periodo-futuro");
+        when(periodoService.listarPeriodosPendentes())
+                .thenReturn(List.of(periodo));
 
-    when(periodoService.listarPeriodosPendentes())
-            .thenReturn(List.of(periodo));
+        agendador.verificarPeriodosVencidosEm(agora);
 
-    // Executar a verificação automática
-    agendador.verificarPeriodosVencidosEm(agora);
+        verify(periodoService, never())
+                .encerrar(anyString());
+    }
 
-    // O serviço não pode encerrar o período
-    verify(periodoService, never())
-            .encerrar(anyString());
-}
+    @Test
+    void naoDeveEncerrarQuandoNaoExistemPeriodosPendentes() {
 
+        LocalDateTime agora = LocalDateTime.of(
+                2026, 11, 17, 12, 0
+        );
 
-@Test
-void naoDeveEncerrarQuandoNaoExistemPeriodosPendentes() {
+        when(periodoService.listarPeriodosPendentes())
+                .thenReturn(List.of());
 
-    LocalDateTime agora = LocalDateTime.of(
-            2026, 11, 17, 12, 0
-    );
+        agendador.verificarPeriodosVencidosEm(agora);
 
-    // Nenhum período pendente no sistema
-    when(periodoService.listarPeriodosPendentes())
-            .thenReturn(List.of());
+        verify(periodoService, never())
+                .encerrar(anyString());
 
-    // Executar a verificação
-    agendador.verificarPeriodosVencidosEm(agora);
+        verify(periodoService, times(1))
+                .listarPeriodosPendentes();
+    }
 
-    // Nenhum encerramento deve ser solicitado
-    verify(periodoService, never())
-            .encerrar(anyString());
+    @Test
+    void deveContinuarProcessandoAposFalhaEmUmPeriodo() {
 
-    // A consulta deve ter sido realizada
-    verify(periodoService, times(1))
-            .listarPeriodosPendentes();
-}
+        LocalDateTime agora = LocalDateTime.of(
+                2026, 11, 17, 12, 0
+        );
 
+        PeriodoMatricula periodoA = new PeriodoMatricula(
+                "TESTE-FALHA-A",
+                agora.minusDays(10),
+                agora.minusDays(2)
+        );
 
-@Test
-void deveContinuarProcessandoAposFalhaEmUmPeriodo() {
+        periodoA.setId("periodo-a");
 
-    LocalDateTime agora = LocalDateTime.of(
-            2026, 11, 17, 12, 0
-    );
+        PeriodoMatricula periodoB = new PeriodoMatricula(
+                "TESTE-FALHA-B",
+                agora.minusDays(10),
+                agora.minusDays(1)
+        );
 
-    PeriodoMatricula periodoA = new PeriodoMatricula(
-            "TESTE-FALHA-A",
-            agora.minusDays(10),
-            agora.minusDays(2)
-    );
+        periodoB.setId("periodo-b");
 
-    periodoA.setId("periodo-a");
+        when(periodoService.listarPeriodosPendentes())
+                .thenReturn(List.of(periodoA, periodoB));
 
-    PeriodoMatricula periodoB = new PeriodoMatricula(
-            "TESTE-FALHA-B",
-            agora.minusDays(10),
-            agora.minusDays(1)
-    );
+        // Simular erro no primeiro período
+        doThrow(new IllegalStateException("Erro simulado"))
+                .when(periodoService)
+                .encerrar("periodo-a");
 
-    periodoB.setId("periodo-b");
+        // O erro não deve interromper o agendador
+        assertDoesNotThrow(
+                () -> agendador.verificarPeriodosVencidosEm(agora)
+        );
 
-    when(periodoService.listarPeriodosPendentes())
-            .thenReturn(List.of(periodoA, periodoB));
+        verify(periodoService, times(1))
+                .encerrar("periodo-a");
 
-    // Simular erro no primeiro período
-    doThrow(new IllegalStateException("Erro simulado"))
-            .when(periodoService)
-            .encerrar("periodo-a");
+        verify(periodoService, times(1))
+                .encerrar("periodo-b");
 
-    // O erro não deve interromper o agendador
-    assertDoesNotThrow(
-            () -> agendador.verificarPeriodosVencidosEm(agora)
-    );
+        // Confirmar a ordem das tentativas
+        InOrder ordem = inOrder(periodoService);
 
-    // O primeiro período foi processado
-    verify(periodoService, times(1))
-            .encerrar("periodo-a");
+        ordem.verify(periodoService).encerrar("periodo-a");
+        ordem.verify(periodoService).encerrar("periodo-b");
+    }
 
-    // O segundo também deve ser processado
-    verify(periodoService, times(1))
-            .encerrar("periodo-b");
+    @Test
+    void naoDeveEncerrarPeriodoExatamenteNoHorarioLimite() {
 
-    // Confirmar a ordem das tentativas
-    InOrder ordem = inOrder(periodoService);
+        LocalDateTime agora = LocalDateTime.of(
+                2026, 11, 17, 12, 0
+        );
 
-    ordem.verify(periodoService).encerrar("periodo-a");
-    ordem.verify(periodoService).encerrar("periodo-b");
-}
+        PeriodoMatricula periodo = new PeriodoMatricula(
+                "TESTE-HORARIO-LIMITE",
+                agora.minusDays(1),
+                agora
+        );
 
+        periodo.setId("periodo-limite");
 
+        when(periodoService.listarPeriodosPendentes())
+                .thenReturn(List.of(periodo));
 
+        agendador.verificarPeriodosVencidosEm(agora);
+
+        verify(periodoService, never())
+                .encerrar(anyString());
+    }
+
+    @Test
+    void deveEncerrarPeriodoImediatamenteAposHorarioLimite() {
+
+        LocalDateTime agora = LocalDateTime.of(
+                2026, 11, 17, 12, 0
+        );
+
+        PeriodoMatricula periodo = new PeriodoMatricula(
+                "TESTE-APOS-LIMITE",
+                agora.minusDays(1),
+                agora.minusSeconds(1)
+        );
+
+        periodo.setId("periodo-apos-limite");
+
+        when(periodoService.listarPeriodosPendentes())
+                .thenReturn(List.of(periodo));
+
+        agendador.verificarPeriodosVencidosEm(agora);
+
+        verify(periodoService, times(1))
+                .encerrar("periodo-apos-limite");
+    }
 }

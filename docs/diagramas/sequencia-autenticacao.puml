@@ -1,0 +1,89 @@
+
+@startuml
+title Sistema de Matriculas - Sequencia de Autenticacao
+
+autonumber
+
+actor Usuario
+
+participant "Frontend React" as Frontend
+participant "Spring Security" as Security
+participant "AuthenticationManager" as Manager
+participant "DaoAuthenticationProvider" as Provider
+participant "UsuarioDetailsService" as UserDetails
+participant "UsuarioRepository" as Repository
+database "MongoDB Atlas" as Mongo
+participant "PasswordEncoder" as Encoder
+participant "Controller REST" as Controller
+
+== Envio das credenciais ==
+
+Usuario -> Frontend : Informa email e senha
+
+Frontend -> Frontend : Prepara credenciais HTTP Basic
+
+Frontend -> Security : Requisicao HTTP\nAuthorization: Basic
+
+== Autenticacao ==
+
+Security -> Manager : authenticate()
+
+Manager -> Provider : authenticate()
+
+Provider -> UserDetails : loadUserByUsername(email)
+
+UserDetails -> Repository : findByEmail(email)
+
+Repository -> Mongo : Consultar usuario
+
+Mongo --> Repository : Dados do usuario
+
+Repository --> UserDetails : Usuario encontrado
+
+UserDetails --> Provider : UserDetails\n(email, senhaHash, perfil)
+
+Provider -> Encoder : matches(senha, senhaHash)
+
+alt Credenciais validas
+
+    Encoder --> Provider : true
+
+    Provider --> Manager : Authentication autenticada
+
+    Manager --> Security : Authentication
+
+    Security -> Security : Armazena autenticacao\nno contexto da requisicao
+
+    == Verificacao de permissao ==
+
+    Security -> Security : Verifica ROLE do usuario
+
+    alt Perfil autorizado
+
+        Security -> Controller : Encaminha requisicao
+
+        Controller --> Frontend : Resposta HTTP 200
+
+        Frontend --> Usuario : Exibe funcionalidade autorizada
+
+    else Perfil sem permissao
+
+        Security --> Frontend : HTTP 403 Forbidden
+
+        Frontend --> Usuario : Acesso negado
+
+    end
+
+else Credenciais invalidas
+
+    Encoder --> Provider : false
+
+    Provider --> Security : Falha de autenticacao
+
+    Security --> Frontend : HTTP 401 Unauthorized
+
+    Frontend --> Usuario : Credenciais invalidas
+
+end
+
+@enduml

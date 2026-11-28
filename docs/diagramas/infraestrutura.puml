@@ -1,0 +1,95 @@
+
+@startuml
+title Sistema de Matriculas - Diagrama de Infraestrutura
+
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam linetype ortho
+
+actor "Usuario" as usuario
+
+node "Dispositivo do Usuario" {
+    artifact "Navegador Web" as navegador
+
+    node "Frontend React + Vite" {
+        component "Interface Web" as frontend
+        component "Servicos HTTP" as http
+    }
+}
+
+cloud "Ambiente do Backend" {
+
+    node "Servidor Spring Boot" {
+
+        artifact "BackendApplication" as aplicacao
+
+        component "API REST" as api
+        component "Spring Security" as security
+        component "Controllers" as controllers
+        component "Services" as services
+        component "Repositories" as repositories
+
+        aplicacao --> api
+        api --> security
+        api --> controllers
+        controllers --> services
+        services --> repositories
+    }
+}
+
+cloud "MongoDB Atlas" {
+    database "Database: matriculas" as banco
+
+    folder "Colecoes" {
+        artifact "usuarios"
+        artifact "cursos"
+        artifact "disciplinas"
+        artifact "curriculos"
+        artifact "ofertas"
+        artifact "matriculas"
+        artifact "periodos_matricula"
+        artifact "notificacoes_cobranca"
+    }
+}
+
+usuario --> navegador : Acesso ao sistema
+
+navegador --> frontend : Carrega aplicacao
+frontend --> http : Solicita operacoes
+
+http --> api : HTTP / REST\nJSON\nPorta 8080
+
+repositories --> banco : Spring Data MongoDB\nMONGODB_URI
+
+note right of security
+    Autenticacao HTTP Basic
+
+    Perfis:
+    ROLE_ALUNO
+    ROLE_PROFESSOR
+    ROLE_SECRETARIA
+
+    CORS configurado para:
+    localhost:5173
+end note
+
+note bottom of banco
+    Banco NoSQL hospedado
+    na infraestrutura cloud
+    do MongoDB Atlas.
+end note
+
+note bottom of frontend
+    Ambiente de desenvolvimento:
+    Vite na porta 5173.
+
+    Endereco utilizado:
+    http://localhost:5173
+end note
+
+note bottom of aplicacao
+    Aplicacao Spring Boot
+    executada na porta 8080.
+end note
+
+@enduml

@@ -1,0 +1,70 @@
+
+@startuml
+title Sistema de Matriculas - Arquitetura Geral
+
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Usuario" as usuario
+
+package "Frontend" {
+    component "React + Vite" as frontend
+    component "Interface Web" as interface
+    component "Servicos HTTP" as http
+
+    interface -down- frontend
+    frontend -down- http
+}
+
+package "Backend - Spring Boot" {
+
+    component "API REST" as api
+
+    package "Seguranca" {
+        component "Spring Security" as security
+        component "HTTP Basic" as basic
+    }
+
+    package "Camada de Aplicacao" {
+        component "Controllers" as controllers
+        component "Services" as services
+    }
+
+    package "Persistencia" {
+        component "Repositories" as repositories
+        component "Modelos" as models
+    }
+
+    api --> security
+    security --> basic
+    api --> controllers
+    controllers --> services
+    services --> repositories
+    repositories --> models
+}
+
+database "MongoDB Atlas" as mongodb
+
+cloud "Servico de Cobrancas\n(Simulado)" as cobrancas
+
+usuario --> interface : Acesso
+http --> api : Requisicoes HTTP\nJSON / REST
+
+repositories --> mongodb : Spring Data MongoDB
+services --> cobrancas : Integracao de cobrancas
+
+note right of security
+    Autenticacao HTTP Basic
+    Controle por perfis:
+    - ALUNO
+    - PROFESSOR
+    - SECRETARIA
+end note
+
+note bottom of mongodb
+    Banco de dados NoSQL
+    Colecoes de documentos
+end note
+
+@enduml

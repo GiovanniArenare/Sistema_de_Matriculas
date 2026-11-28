@@ -1,82 +1,143 @@
+
 @startuml
-title Sistema de Matrículas Universitárias - Casos de Uso
+title Sistema de Matriculas Universitarias - Diagrama de Casos de Uso
+
 left to right direction
+
 skinparam packageStyle rectangle
 skinparam shadowing false
+skinparam actorStyle awesome
 
 actor "Aluno" as Aluno
 actor "Professor" as Professor
 actor "Secretaria" as Secretaria
-actor "Sistema de Cobranças" as Cobrancas
+actor "Agendador Automatico" as Agendador
 
-rectangle "Sistema de Matrículas Universitárias" {
-  usecase "Realizar login" as UC01
-  package "Aluno" {
-    usecase "Consultar disciplinas disponíveis" as UC02
-    usecase "Realizar matrícula" as UC03
-    usecase "Selecionar disciplinas de primeira opção" as UC04
-    usecase "Selecionar disciplinas alternativas" as UC05
-    usecase "Cancelar matrícula" as UC06
-    usecase "Consultar matrículas" as UC07
-    usecase "Validar período de matrícula" as UC08
-    usecase "Verificar limite de vagas" as UC09
-  }
-  package "Professor" {
-    usecase "Consultar disciplinas atribuídas" as UC10
-    usecase "Visualizar alunos matriculados" as UC11
-  }
-  package "Secretaria" {
-    usecase "Gerenciar alunos" as UC12
-    usecase "Gerenciar professores" as UC13
-    usecase "Gerenciar cursos" as UC14
-    usecase "Gerenciar disciplinas" as UC15
-    usecase "Gerenciar currículo semestral" as UC16
-    usecase "Gerenciar períodos de matrícula" as UC17
-    usecase "Encerrar período de matrícula" as UC18
-    usecase "Verificar quantidade de inscritos" as UC19
-    usecase "Cancelar ofertas com menos de 3 alunos" as UC20
-  }
-  usecase "Notificar sistema de cobranças" as UC21
+rectangle "Sistema de Matriculas Universitarias" {
+
+    usecase "Realizar autenticacao" as UC01
+
+    package "Funcionalidades do Aluno" {
+
+        usecase "Consultar ofertas disponiveis" as UC02
+        usecase "Consultar periodo de matricula" as UC03
+        usecase "Realizar matricula" as UC04
+        usecase "Selecionar primeira opcao" as UC05
+        usecase "Selecionar opcao alternativa" as UC06
+        usecase "Consultar matriculas" as UC07
+        usecase "Cancelar matricula" as UC08
+
+        usecase "Validar periodo aberto" as UC09
+        usecase "Verificar limite de opcoes" as UC10
+        usecase "Verificar disponibilidade de vagas" as UC11
+    }
+
+    package "Funcionalidades do Professor" {
+
+        usecase "Consultar ofertas atribuidas" as UC12
+        usecase "Visualizar alunos matriculados" as UC13
+    }
+
+    package "Funcionalidades da Secretaria" {
+
+        usecase "Gerenciar alunos" as UC14
+        usecase "Gerenciar professores" as UC15
+        usecase "Gerenciar cursos" as UC16
+        usecase "Gerenciar disciplinas" as UC17
+        usecase "Gerenciar curriculos" as UC18
+        usecase "Gerenciar ofertas de disciplinas" as UC19
+        usecase "Gerenciar periodos de matricula" as UC20
+        usecase "Encerrar periodo de matricula" as UC21
+
+        usecase "Apurar quantidade de inscritos" as UC22
+        usecase "Cancelar ofertas com menos de 3 alunos" as UC23
+        usecase "Ativar ofertas com 3 ou mais alunos" as UC24
+        usecase "Notificar sistema de cobranca" as UC25
+    }
 }
+
+' =========================
+' ASSOCIACOES DOS ATORES
+' =========================
 
 Aluno -- UC01
 Aluno -- UC02
 Aluno -- UC03
-Aluno -- UC06
+Aluno -- UC04
 Aluno -- UC07
+Aluno -- UC08
+
 Professor -- UC01
-Professor -- UC10
-Professor -- UC11
+Professor -- UC12
+Professor -- UC13
+
 Secretaria -- UC01
-Secretaria -- UC12
-Secretaria -- UC13
 Secretaria -- UC14
 Secretaria -- UC15
 Secretaria -- UC16
 Secretaria -- UC17
 Secretaria -- UC18
-Cobrancas -- UC21
+Secretaria -- UC19
+Secretaria -- UC20
+Secretaria -- UC21
 
-UC03 ..> UC04 : <<include>>
-UC03 ..> UC05 : <<include>>
-UC03 ..> UC08 : <<include>>
-UC03 ..> UC09 : <<include>>
-UC03 ..> UC21 : <<include>>
-UC06 ..> UC08 : <<include>>
-UC18 ..> UC19 : <<include>>
-UC20 ..> UC18 : <<extend>>
+Agendador -- UC21
 
-note bottom of UC04
-  Até 4 disciplinas de primeira opção.
-end note
+' =========================
+' RELACIONAMENTOS INCLUDE
+' =========================
+
+UC04 ..> UC05 : <<include>>
+UC04 ..> UC06 : <<include>>
+UC04 ..> UC09 : <<include>>
+UC04 ..> UC10 : <<include>>
+UC04 ..> UC11 : <<include>>
+
+UC08 ..> UC09 : <<include>>
+
+UC21 ..> UC22 : <<include>>
+UC21 ..> UC25 : <<include>>
+
+' =========================
+' RELACIONAMENTOS EXTEND
+' =========================
+
+UC23 ..> UC21 : <<extend>>
+UC24 ..> UC21 : <<extend>>
+
+' =========================
+' REGRAS DE NEGOCIO
+' =========================
+
 note bottom of UC05
-  Até 2 disciplinas alternativas.
+    Maximo de 4 disciplinas
+    de primeira opcao.
 end note
-note bottom of UC09
-  Máximo de 60 alunos por oferta.
+
+note bottom of UC06
+    Maximo de 2 disciplinas
+    alternativas.
 end note
-note bottom of UC20
-  Ao encerrar o período, ofertas com
-  menos de 3 inscritos são canceladas.
+
+note bottom of UC11
+    Capacidade maxima de
+    60 alunos por oferta.
 end note
+
+note bottom of UC23
+    Ofertas com menos de
+    3 inscritos sao canceladas.
+end note
+
+note bottom of UC24
+    Ofertas com 3 ou mais
+    inscritos permanecem ativas.
+end note
+
+note bottom of UC25
+    Notificacao realizada
+    pelo servico de cobranca
+    simulado no backend.
+end note
+
 @enduml

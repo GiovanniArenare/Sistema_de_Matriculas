@@ -1,0 +1,169 @@
+
+@startuml
+title Sistema de Matriculas - Arquitetura em Camadas
+
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+package "Camada de Apresentacao" {
+
+    package "Controllers" {
+        [AutenticacaoController]
+        [UsuarioController]
+        [CursoController]
+        [DisciplinaController]
+        [CurriculoController]
+        [MatriculaController]
+        [OfertaDisciplinaController]
+        [PeriodoMatriculaController]
+        [AlunoOfertaController]
+        [AlunoPeriodoController]
+        [ProfessorController]
+        [SecretariaProfessorController]
+    }
+
+    package "DTOs" {
+        [CadastroUsuarioDTO]
+        [AtualizacaoUsuarioDTO]
+        [UsuarioResponseDTO]
+        [OfertaAlunoDTO]
+        [AlunoMatriculadoDTO]
+    }
+}
+
+package "Camada de Negocio" {
+
+    package "Services" {
+        [UsuarioService]
+        [CursoService]
+        [DisciplinaService]
+        [CurriculoService]
+        [MatriculaService]
+        [OfertaDisciplinaService]
+        [PeriodoMatriculaService]
+        [AlunoOfertaService]
+        [ProfessorConsultaService]
+        [CobrancaSimuladaService]
+    }
+
+    [PeriodoMatriculaAgendador]
+}
+
+package "Camada de Persistencia" {
+
+    package "Repositories" {
+        [UsuarioRepository]
+        [CursoRepository]
+        [DisciplinaRepository]
+        [CurriculoRepository]
+        [MatriculaRepository]
+        [OfertaDisciplinaRepository]
+        [PeriodoMatriculaRepository]
+        [NotificacaoCobrancaRepository]
+        [OfertaVagaRepository]
+        [MatriculaStatusRepository]
+        [MatriculaConcorrenciaRepository]
+    }
+}
+
+package "Camada de Dominio" {
+
+    package "Models" {
+        [Usuario]
+        [Aluno]
+        [Professor]
+        [Secretaria]
+        [Curso]
+        [Disciplina]
+        [Curriculo]
+        [Matricula]
+        [OfertaDisciplina]
+        [PeriodoMatricula]
+        [NotificacaoCobranca]
+    }
+
+    package "Enums" {
+        [PerfilUsuario]
+        [TipoMatricula]
+        [StatusMatricula]
+        [StatusOferta]
+    }
+
+    [ServicoCobranca]
+}
+
+package "Seguranca e Configuracao" {
+    [SecurityConfig]
+    [UsuarioDetailsService]
+    [MongoConfig]
+    [SecretariaInicializador]
+}
+
+package "Tratamento de Erros" {
+    [GlobalExceptionHandler]
+}
+
+database "MongoDB Atlas" as Mongo
+
+' Apresentacao para negocio
+[MatriculaController] --> [MatriculaService]
+[CursoController] --> [CursoService]
+[DisciplinaController] --> [DisciplinaService]
+[CurriculoController] --> [CurriculoService]
+[PeriodoMatriculaController] --> [PeriodoMatriculaService]
+[OfertaDisciplinaController] --> [OfertaDisciplinaService]
+[AlunoOfertaController] --> [AlunoOfertaService]
+[ProfessorController] --> [ProfessorConsultaService]
+[SecretariaProfessorController] --> [UsuarioService]
+[UsuarioController] --> [UsuarioService]
+
+' Negocio para persistencia
+[UsuarioService] --> [UsuarioRepository]
+[CursoService] --> [CursoRepository]
+[CursoService] --> [DisciplinaRepository]
+[CursoService] --> [CurriculoRepository]
+[DisciplinaService] --> [DisciplinaRepository]
+[DisciplinaService] --> [CursoRepository]
+[DisciplinaService] --> [CurriculoRepository]
+[DisciplinaService] --> [OfertaDisciplinaRepository]
+[MatriculaService] --> [MatriculaRepository]
+[MatriculaService] --> [OfertaDisciplinaRepository]
+[PeriodoMatriculaService] --> [PeriodoMatriculaRepository]
+[PeriodoMatriculaService] --> [OfertaDisciplinaRepository]
+[PeriodoMatriculaService] --> [MatriculaRepository]
+[AlunoOfertaService] --> [OfertaDisciplinaRepository]
+[ProfessorConsultaService] --> [OfertaDisciplinaRepository]
+
+' Persistencia
+[UsuarioRepository] --> Mongo
+[CursoRepository] --> Mongo
+[DisciplinaRepository] --> Mongo
+[CurriculoRepository] --> Mongo
+[MatriculaRepository] --> Mongo
+[OfertaDisciplinaRepository] --> Mongo
+[PeriodoMatriculaRepository] --> Mongo
+[NotificacaoCobrancaRepository] --> Mongo
+
+' Agendamento e cobranca
+[PeriodoMatriculaAgendador] --> [PeriodoMatriculaService]
+[PeriodoMatriculaService] --> [ServicoCobranca]
+[ServicoCobranca] <|.. [CobrancaSimuladaService]
+
+' Seguranca
+[SecurityConfig] ..> [UsuarioDetailsService]
+[UsuarioDetailsService] --> [UsuarioRepository]
+
+' DTOs utilizados pela apresentacao
+[UsuarioController] ..> [CadastroUsuarioDTO]
+[UsuarioController] ..> [UsuarioResponseDTO]
+[SecretariaProfessorController] ..> [AtualizacaoUsuarioDTO]
+[AlunoOfertaController] ..> [OfertaAlunoDTO]
+[ProfessorController] ..> [AlunoMatriculadoDTO]
+
+' Tratamento global
+[GlobalExceptionHandler] ..> [MatriculaController] : trata excecoes
+[GlobalExceptionHandler] ..> [CursoController] : trata excecoes
+
+@enduml

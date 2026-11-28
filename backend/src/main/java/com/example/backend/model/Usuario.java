@@ -25,12 +25,6 @@ public abstract class Usuario {
         this.senhaHash = senhaHash;
     }
 
-    public boolean validarSenha(String senha) {
-        throw new UnsupportedOperationException(
-            "Método ainda não implementado"
-        );
-    }
-
     public String getId() {
         return id;
     }

@@ -1,7 +1,8 @@
-
 package com.example.backend.controller;
 
 import com.example.backend.dto.CadastroUsuarioDTO;
+import com.example.backend.dto.AtualizacaoUsuarioDTO;
+import com.example.backend.dto.UsuarioResponseDTO;
 import com.example.backend.factory.UsuarioFactory;
 import com.example.backend.model.Usuario;
 import com.example.backend.model.enums.PerfilUsuario;
@@ -13,6 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -71,5 +73,41 @@ public class SecretariaProfessorController {
                             "erro", e.getMessage()
                     ));
         }
+    }
+
+    @GetMapping
+    public ResponseEntity<List<UsuarioResponseDTO>> listar() {
+
+        return ResponseEntity.ok(
+                usuarioService.listarPorPerfil(
+                        PerfilUsuario.PROFESSOR
+                )
+        );
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<UsuarioResponseDTO> buscarPorId(
+            @PathVariable String id) {
+
+        return ResponseEntity.ok(
+                usuarioService.buscarPorId(
+                        id,
+                        PerfilUsuario.PROFESSOR
+                )
+        );
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<UsuarioResponseDTO> atualizar(
+            @PathVariable String id,
+            @Valid @RequestBody AtualizacaoUsuarioDTO dto) {
+
+        return ResponseEntity.ok(
+                usuarioService.atualizar(
+                        id,
+                        PerfilUsuario.PROFESSOR,
+                        dto
+                )
+        );
     }
 }

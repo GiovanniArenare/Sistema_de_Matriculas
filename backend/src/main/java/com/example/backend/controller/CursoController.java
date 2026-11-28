@@ -1,4 +1,3 @@
-
 package com.example.backend.controller;
 
 import com.example.backend.model.Curso;
@@ -21,24 +20,23 @@ public class CursoController {
         this.cursoService = cursoService;
     }
 
-    // Listar todos os cursos
     @GetMapping
     public ResponseEntity<List<Curso>> listarTodos() {
         return ResponseEntity.ok(cursoService.listarTodos());
     }
 
-    // Buscar curso pelo ID
     @GetMapping("/{id}")
     public ResponseEntity<?> buscarPorId(@PathVariable String id) {
+
         try {
             return ResponseEntity.ok(cursoService.buscarPorId(id));
+
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                     .body(Map.of("erro", e.getMessage()));
         }
     }
 
-    // Pesquisar cursos pelo nome
     @GetMapping("/buscar")
     public ResponseEntity<List<Curso>> buscarPorNome(
             @RequestParam String nome) {
@@ -46,9 +44,9 @@ public class CursoController {
         return ResponseEntity.ok(cursoService.buscarPorNome(nome));
     }
 
-    // Cadastrar curso
     @PostMapping
     public ResponseEntity<?> cadastrar(@RequestBody Curso curso) {
+
         try {
             Curso salvo = cursoService.cadastrar(curso);
 
@@ -61,14 +59,15 @@ public class CursoController {
         }
     }
 
-    // Atualizar curso
     @PutMapping("/{id}")
     public ResponseEntity<?> atualizar(
             @PathVariable String id,
             @RequestBody Curso curso) {
 
         try {
-            return ResponseEntity.ok(cursoService.atualizar(id, curso));
+            return ResponseEntity.ok(
+                    cursoService.atualizar(id, curso)
+            );
 
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest()
@@ -76,11 +75,38 @@ public class CursoController {
         }
     }
 
-    // Excluir curso
+    @PostMapping("/{cursoId}/disciplinas/{disciplinaId}")
+    public ResponseEntity<Curso> adicionarDisciplina(
+            @PathVariable String cursoId,
+            @PathVariable String disciplinaId) {
+
+        return ResponseEntity.ok(
+                cursoService.adicionarDisciplina(
+                        cursoId,
+                        disciplinaId
+                )
+        );
+    }
+
+    @DeleteMapping("/{cursoId}/disciplinas/{disciplinaId}")
+    public ResponseEntity<Curso> removerDisciplina(
+            @PathVariable String cursoId,
+            @PathVariable String disciplinaId) {
+
+        return ResponseEntity.ok(
+                cursoService.removerDisciplina(
+                        cursoId,
+                        disciplinaId
+                )
+        );
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<?> excluir(@PathVariable String id) {
+
         try {
             cursoService.excluir(id);
+
             return ResponseEntity.noContent().build();
 
         } catch (IllegalArgumentException e) {

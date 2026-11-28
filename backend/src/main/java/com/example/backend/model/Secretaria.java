@@ -14,14 +14,6 @@ public class Secretaria extends Usuario {
         this.registroFuncional = registroFuncional;
     }
 
-    public void organizarCurriculo() {
-        throw new UnsupportedOperationException("Método ainda não implementado");
-    }
-
-    public void encerrarPeriodo(String periodoId) {
-        throw new UnsupportedOperationException("Método ainda não implementado");
-    }
-
     public String getRegistroFuncional() {
         return registroFuncional;
     }

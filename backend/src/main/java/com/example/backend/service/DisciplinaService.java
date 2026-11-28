@@ -1,8 +1,10 @@
-
 package com.example.backend.service;
 
 import com.example.backend.model.Disciplina;
 import com.example.backend.repository.DisciplinaRepository;
+import com.example.backend.repository.CursoRepository;
+import com.example.backend.repository.CurriculoRepository;
+import com.example.backend.repository.OfertaDisciplinaRepository;
 
 import org.springframework.stereotype.Service;
 
@@ -12,17 +14,26 @@ import java.util.List;
 public class DisciplinaService {
 
     private final DisciplinaRepository disciplinaRepository;
+    private final CursoRepository cursoRepository;
+    private final CurriculoRepository curriculoRepository;
+    private final OfertaDisciplinaRepository ofertaRepository;
 
-    public DisciplinaService(DisciplinaRepository disciplinaRepository) {
+    public DisciplinaService(
+            DisciplinaRepository disciplinaRepository,
+            CursoRepository cursoRepository,
+            CurriculoRepository curriculoRepository,
+            OfertaDisciplinaRepository ofertaRepository) {
+
         this.disciplinaRepository = disciplinaRepository;
+        this.cursoRepository = cursoRepository;
+        this.curriculoRepository = curriculoRepository;
+        this.ofertaRepository = ofertaRepository;
     }
 
-    // Listar todas as disciplinas
     public List<Disciplina> listarTodas() {
         return disciplinaRepository.findAll();
     }
 
-    // Buscar disciplina pelo ID
     public Disciplina buscarPorId(String id) {
         return disciplinaRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException(
@@ -30,17 +41,14 @@ public class DisciplinaService {
                 ));
     }
 
-    // Pesquisar disciplinas pelo nome
     public List<Disciplina> buscarPorNome(String nome) {
         return disciplinaRepository.findByNomeContainingIgnoreCase(nome);
     }
 
-    // Buscar disciplinas pela quantidade de créditos
     public List<Disciplina> buscarPorCreditos(int creditos) {
         return disciplinaRepository.findByCreditos(creditos);
     }
 
-    // Cadastrar disciplina
     public Disciplina cadastrar(Disciplina disciplina) {
 
         validarDisciplina(disciplina);
@@ -58,7 +66,6 @@ public class DisciplinaService {
         return disciplinaRepository.save(disciplina);
     }
 
-    // Atualizar disciplina
     public Disciplina atualizar(String id, Disciplina dados) {
 
         Disciplina disciplina = buscarPorId(id);
@@ -81,15 +88,55 @@ public class DisciplinaService {
         return disciplinaRepository.save(disciplina);
     }
 
-    // Excluir disciplina
     public void excluir(String id) {
 
         Disciplina disciplina = buscarPorId(id);
 
+        validarExclusao(id);
+
         disciplinaRepository.delete(disciplina);
     }
 
-    // Validar dados da disciplina
+    private void validarExclusao(String id) {
+
+        boolean vinculadaCurso = cursoRepository.findAll()
+                .stream()
+                .anyMatch(curso ->
+                        curso.getDisciplinas() != null
+                        && curso.getDisciplinas()
+                                .stream()
+                                .anyMatch(d ->
+                                        d != null
+                                        && id.equals(d.getId())
+                                )
+                );
+
+        if (vinculadaCurso) {
+            throw new IllegalStateException(
+                    "Não é possível excluir uma disciplina vinculada a um curso."
+            );
+        }
+
+        boolean vinculadaCurriculo = curriculoRepository.findAll()
+                .stream()
+                .anyMatch(curriculo ->
+                        curriculo.getDisciplinaIds() != null
+                        && curriculo.getDisciplinaIds().contains(id)
+                );
+
+        if (vinculadaCurriculo) {
+            throw new IllegalStateException(
+                    "Não é possível excluir uma disciplina vinculada a um currículo."
+            );
+        }
+
+        if (!ofertaRepository.findByDisciplinaId(id).isEmpty()) {
+            throw new IllegalStateException(
+                    "Não é possível excluir uma disciplina que possui ofertas."
+            );
+        }
+    }
+
     private void validarDisciplina(Disciplina disciplina) {
 
         if (disciplina == null) {
@@ -120,7 +167,6 @@ public class DisciplinaService {
             );
         }
 
-        // Padronizar os dados
         disciplina.setCodigo(
                 disciplina.getCodigo().trim().toUpperCase()
         );

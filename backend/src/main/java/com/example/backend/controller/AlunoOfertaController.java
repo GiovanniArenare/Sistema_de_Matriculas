@@ -1,8 +1,8 @@
 
 package com.example.backend.controller;
 
-import com.example.backend.model.OfertaDisciplina;
-import com.example.backend.service.OfertaDisciplinaService;
+import com.example.backend.dto.OfertaAlunoDTO;
+import com.example.backend.service.AlunoOfertaService;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,32 +13,32 @@ import java.util.List;
 @RequestMapping("/api/alunos/ofertas")
 public class AlunoOfertaController {
 
-    private final OfertaDisciplinaService ofertaService;
+    private final AlunoOfertaService ofertaService;
 
-    public AlunoOfertaController(OfertaDisciplinaService ofertaService) {
+    public AlunoOfertaController(AlunoOfertaService ofertaService) {
         this.ofertaService = ofertaService;
     }
 
-    // Listar ofertas disponíveis para consulta
     @GetMapping
-    public ResponseEntity<List<OfertaDisciplina>> listarTodas() {
+    public ResponseEntity<List<OfertaAlunoDTO>> listarTodas() {
         return ResponseEntity.ok(ofertaService.listarTodas());
     }
 
-    // Buscar ofertas por semestre
     @GetMapping("/semestre")
-    public ResponseEntity<List<OfertaDisciplina>> buscarPorSemestre(
+    public ResponseEntity<List<OfertaAlunoDTO>> buscarPorSemestre(
             @RequestParam String semestre) {
 
         return ResponseEntity.ok(
-                ofertaService.buscarPorSemestre(semestre));
+                ofertaService.buscarPorSemestre(semestre)
+        );
     }
 
-    // Buscar oferta pelo ID
     @GetMapping("/{id}")
-    public ResponseEntity<OfertaDisciplina> buscarPorId(
+    public ResponseEntity<OfertaAlunoDTO> buscarPorId(
             @PathVariable String id) {
 
-        return ResponseEntity.ok(ofertaService.buscarPorId(id));
+        return ResponseEntity.ok(
+                ofertaService.buscarPorId(id)
+        );
     }
 }

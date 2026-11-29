@@ -1,0 +1,756 @@
+
+.calendario-academico-page {
+    min-height: 100vh;
+    width: 100%;
+    padding: 36px;
+    background: #f4f6fa;
+    color: #192d44;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.calendario-academico-page * {
+    box-sizing: border-box;
+}
+
+.calendario-academico-page button {
+    font-family: inherit;
+}
+
+/* CABEÇALHO */
+
+.ca-header {
+    max-width: 1450px;
+    margin: 0 auto 30px;
+}
+
+.ca-header-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.ca-voltar,
+.ca-refresh {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border: 1px solid #dce5ef;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #294663;
+    cursor: pointer;
+}
+
+.ca-voltar:hover,
+.ca-refresh:hover {
+    background: #e8f0fa;
+}
+
+.ca-header-info > div > span {
+    color: #55799d;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.ca-header h1 {
+    margin: 7px 0;
+    font-size: 29px;
+    color: #192d44;
+}
+
+.ca-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* INDICADORES */
+
+.ca-indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1450px;
+    margin: 0 auto 24px;
+}
+
+.ca-indicadores article {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px;
+    border: 1px solid #e1e7ef;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgb(25 45 68 / 3%);
+}
+
+.ca-indicador-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+}
+
+.ca-indicador-icon.verde {
+    background: #e6f5ee;
+    color: #27845a;
+}
+
+.ca-indicador-icon.azul {
+    background: #e8f0fa;
+    color: #35618e;
+}
+
+.ca-indicador-icon.cinza {
+    background: #edf0f4;
+    color: #64748b;
+}
+
+.ca-indicadores article > span {
+    color: #718096;
+    font-size: 13px;
+}
+
+.ca-indicadores article > strong {
+    color: #192d44;
+    font-size: 29px;
+}
+
+/* DESTAQUE */
+
+.ca-destaque {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 32px;
+    max-width: 1450px;
+    margin: 0 auto 24px;
+    padding: 32px;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #192f48, #355b7d);
+    color: #ffffff;
+}
+
+.ca-destaque-info {
+    flex: 1;
+    min-width: 240px;
+}
+
+.ca-destaque-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #b9d4ef;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.ca-destaque h2 {
+    margin: 14px 0 10px;
+    font-size: 28px;
+    color: #ffffff;
+}
+
+.ca-destaque p {
+    max-width: 500px;
+    margin: 0 0 18px;
+    color: #d6e3f0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.ca-destaque-data {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: #d6e3f0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ca-destaque-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 20px;
+    padding: 12px 17px;
+    border: 0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #294663;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ca-destaque-button:hover {
+    background: #e8f0fa;
+}
+
+/* CONTAGEM REGRESSIVA */
+
+.ca-contagem {
+    flex-shrink: 0;
+}
+
+.ca-contagem > span {
+    display: block;
+    margin-bottom: 14px;
+    color: #d6e3f0;
+    font-size: 12px;
+}
+
+.ca-contagem-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.ca-contagem-grid > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 74px;
+    padding: 17px 12px;
+    border: 1px solid rgb(255 255 255 / 15%);
+    border-radius: 10px;
+    background: rgb(255 255 255 / 9%);
+}
+
+.ca-contagem-grid strong {
+    color: #ffffff;
+    font-size: 28px;
+    font-variant-numeric: tabular-nums;
+}
+
+.ca-contagem-grid small {
+    color: #d6e3f0;
+    font-size: 11px;
+}
+
+/* AVISO */
+
+.ca-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    max-width: 1450px;
+    margin: 0 auto 24px;
+    padding: 18px 22px;
+    border: 1px solid #dce8f4;
+    border-radius: 10px;
+    background: #edf4fb;
+    color: #35618e;
+}
+
+.ca-aviso svg {
+    flex-shrink: 0;
+}
+
+.ca-aviso strong {
+    font-size: 14px;
+}
+
+.ca-aviso p {
+    margin: 7px 0 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* PAINEL */
+
+.ca-panel {
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 26px;
+    border: 1px solid #e1e7ef;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgb(25 45 68 / 3%);
+}
+
+.ca-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.ca-panel-header h2 {
+    margin: 0;
+    color: #192d44;
+    font-size: 19px;
+}
+
+.ca-panel-header p {
+    margin: 7px 0 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ca-refresh {
+    width: 42px;
+    height: 42px;
+}
+
+.ca-refresh:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* FILTROS */
+
+.ca-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 25px;
+}
+
+.ca-filtros button {
+    padding: 10px 17px;
+    border: 1px solid #dce5ef;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 150ms ease;
+}
+
+.ca-filtros button:hover {
+    background: #e8f0fa;
+    color: #294663;
+}
+
+.ca-filtros button.ativo {
+    border-color: #294663;
+    background: #294663;
+    color: #ffffff;
+}
+
+/* LISTA DE PERÍODOS */
+
+.ca-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.ca-periodo-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid #e1e7ef;
+    border-radius: 12px;
+    background: #ffffff;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.ca-periodo-card:hover {
+    border-color: #b9cde1;
+    box-shadow: 0 6px 20px rgb(25 45 68 / 6%);
+}
+
+.ca-periodo-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.ca-periodo-identificacao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.ca-periodo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 10px;
+}
+
+.ca-periodo-icon.aberto {
+    background: #e6f5ee;
+    color: #27845a;
+}
+
+.ca-periodo-icon.programado {
+    background: #e8f0fa;
+    color: #35618e;
+}
+
+.ca-periodo-icon.encerrado {
+    background: #edf0f4;
+    color: #64748b;
+}
+
+.ca-periodo-identificacao > div > span {
+    color: #718096;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.ca-periodo-identificacao h3 {
+    margin: 6px 0 0;
+    color: #192d44;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+/* STATUS */
+
+.ca-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.ca-status > span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.ca-status.aberto {
+    background: #e6f5ee;
+    color: #23764b;
+}
+
+.ca-status.programado {
+    background: #e8f0fa;
+    color: #35618e;
+}
+
+.ca-status.encerrado {
+    background: #edf0f4;
+    color: #64748b;
+}
+
+/* DATAS */
+
+.ca-datas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.ca-datas > div {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 16px;
+    border: 1px solid #edf0f4;
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+.ca-datas svg {
+    flex-shrink: 0;
+    color: #55799d;
+}
+
+.ca-datas span {
+    display: block;
+    margin-bottom: 8px;
+    color: #718096;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.ca-datas strong {
+    display: block;
+    color: #294663;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ca-datas small {
+    display: block;
+    margin-top: 6px;
+    color: #718096;
+    font-size: 11px;
+}
+
+/* PROGRESSO */
+
+.ca-progresso {
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid #edf0f4;
+}
+
+.ca-progresso-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: #718096;
+    font-size: 12px;
+}
+
+.ca-progresso-info strong {
+    color: #294663;
+}
+
+.ca-progresso-bar {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #edf0f4;
+}
+
+.ca-progresso-bar > div {
+    height: 100%;
+    border-radius: inherit;
+    background: #35618e;
+}
+
+.ca-progresso-bar > div.aberto {
+    background: #27845a;
+}
+
+.ca-progresso-bar > div.encerrado {
+    background: #94a3b8;
+}
+
+.ca-matricular {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 43px;
+    margin-top: 22px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #294663;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ca-matricular:hover {
+    background: #1c354e;
+}
+
+/* ALERTAS */
+
+.ca-alerta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 1450px;
+    margin: 0 auto 20px;
+    padding: 16px;
+    border: 1px solid #efd3d3;
+    border-radius: 9px;
+    background: #fff0f0;
+    color: #b23b3b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ca-alerta svg {
+    flex-shrink: 0;
+}
+
+/* ESTADOS VAZIOS */
+
+.ca-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 260px;
+    padding: 30px;
+    text-align: center;
+    color: #718096;
+}
+
+.ca-empty svg {
+    color: #55799d;
+}
+
+.ca-empty strong {
+    color: #294663;
+    font-size: 15px;
+}
+
+.ca-empty p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ca-spin {
+    animation: ca-girar 1s linear infinite;
+}
+
+@keyframes ca-girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ACESSIBILIDADE */
+
+.calendario-academico-page button:focus-visible {
+    outline: 2px solid #729bc4;
+    outline-offset: 3px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1150px) {
+
+    .ca-lista {
+        grid-template-columns: 1fr;
+    }
+
+    .ca-destaque {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .calendario-academico-page {
+        padding: 22px 16px;
+    }
+
+    .ca-header-info {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .ca-header h1 {
+        font-size: 23px;
+    }
+
+    .ca-indicadores {
+        gap: 12px;
+    }
+
+    .ca-indicadores article {
+        padding: 16px;
+    }
+
+    .ca-destaque {
+        padding: 24px;
+        gap: 24px;
+    }
+
+    .ca-destaque h2 {
+        font-size: 24px;
+    }
+
+    .ca-contagem {
+        width: 100%;
+    }
+
+    .ca-contagem-grid > div {
+        min-width: 0;
+        padding: 15px 8px;
+    }
+
+    .ca-contagem-grid strong {
+        font-size: 23px;
+    }
+
+    .ca-panel {
+        padding: 18px;
+    }
+
+    .ca-periodo-card {
+        padding: 18px;
+    }
+
+    .ca-aviso {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .ca-header h1 {
+        font-size: 21px;
+    }
+
+    .ca-indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .ca-destaque-info {
+        min-width: 0;
+    }
+
+    .ca-contagem-grid {
+        gap: 6px;
+    }
+
+    .ca-contagem-grid strong {
+        font-size: 20px;
+    }
+
+    .ca-contagem-grid small {
+        font-size: 10px;
+    }
+
+    .ca-datas {
+        grid-template-columns: 1fr;
+    }
+
+    .ca-filtros button {
+        flex: 1;
+    }
+
+    .ca-periodo-identificacao h3 {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ca-spin {
+        animation: none;
+    }
+}

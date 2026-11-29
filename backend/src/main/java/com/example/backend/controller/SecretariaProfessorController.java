@@ -1,3 +1,4 @@
+
 package com.example.backend.controller;
 
 import com.example.backend.dto.CadastroUsuarioDTO;
@@ -5,6 +6,7 @@ import com.example.backend.dto.AtualizacaoUsuarioDTO;
 import com.example.backend.dto.UsuarioResponseDTO;
 import com.example.backend.factory.UsuarioFactory;
 import com.example.backend.model.Usuario;
+import com.example.backend.model.Professor;
 import com.example.backend.model.enums.PerfilUsuario;
 import com.example.backend.service.UsuarioService;
 
@@ -32,28 +34,25 @@ public class SecretariaProfessorController {
         this.usuarioFactory = usuarioFactory;
     }
 
+    // CADASTRAR PROFESSOR
+
     @PostMapping
     public ResponseEntity<?> cadastrarProfessor(
             @Valid @RequestBody CadastroUsuarioDTO dto) {
 
         if (dto.perfil() != PerfilUsuario.PROFESSOR) {
+
             return ResponseEntity.badRequest()
                     .body(Map.of(
                             "erro", "Este endpoint permite apenas professores."
                     ));
         }
 
-        if (dto.registro() == null || dto.registro().isBlank()) {
-            return ResponseEntity.badRequest()
-                    .body(Map.of(
-                            "erro", "O registro do professor é obrigatório."
-                    ));
-        }
-
         try {
+
             Usuario usuario = usuarioFactory.criar(dto);
 
-            Usuario salvo = usuarioService.cadastrar(
+            Professor salvo = (Professor) usuarioService.cadastrar(
                     usuario,
                     dto.senha()
             );
@@ -64,16 +63,20 @@ public class SecretariaProfessorController {
                             "mensagem", "Professor cadastrado com sucesso!",
                             "id", salvo.getId(),
                             "nome", salvo.getNome(),
-                            "email", salvo.getEmail()
+                            "email", salvo.getEmail(),
+                            "registro", salvo.getRegistro()
                     ));
 
         } catch (IllegalArgumentException e) {
+
             return ResponseEntity.badRequest()
                     .body(Map.of(
                             "erro", e.getMessage()
                     ));
         }
     }
+
+    // LISTAR PROFESSORES
 
     @GetMapping
     public ResponseEntity<List<UsuarioResponseDTO>> listar() {
@@ -84,6 +87,8 @@ public class SecretariaProfessorController {
                 )
         );
     }
+
+    // BUSCAR PROFESSOR POR ID
 
     @GetMapping("/{id}")
     public ResponseEntity<UsuarioResponseDTO> buscarPorId(
@@ -96,6 +101,8 @@ public class SecretariaProfessorController {
                 )
         );
     }
+
+    // ATUALIZAR PROFESSOR
 
     @PutMapping("/{id}")
     public ResponseEntity<UsuarioResponseDTO> atualizar(

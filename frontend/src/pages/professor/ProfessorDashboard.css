@@ -1,0 +1,492 @@
+
+.professor-layout {
+    min-height: 100vh;
+}
+
+.professor-layout .secretaria-main {
+    min-width: 0;
+}
+
+.professor-layout .secretaria-sidebar {
+    height: 100dvh;
+    overflow-y: auto;
+}
+
+/* SELEÇÃO DE SEMESTRE */
+
+.pd-semestre-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+    padding: 20px 24px;
+    border: 1px solid #e1e7ef;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgb(25 45 68 / 3%);
+}
+
+.pd-semestre-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.pd-semestre-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: #e8f0fa;
+    color: #35618e;
+}
+
+.pd-semestre-info strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #192d44;
+    font-size: 14px;
+}
+
+.pd-semestre-info span {
+    display: block;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.pd-semestre-acoes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pd-semestre-acoes select {
+    min-width: 170px;
+    height: 43px;
+    padding: 0 14px;
+    border: 1px solid #dce5ef;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #294663;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pd-semestre-acoes select:focus {
+    outline: 2px solid #b9cde1;
+    outline-offset: 1px;
+}
+
+.pd-refresh {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border: 1px solid #dce5ef;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #294663;
+    cursor: pointer;
+    transition: background 150ms ease;
+}
+
+.pd-refresh:hover {
+    background: #e8f0fa;
+}
+
+.pd-refresh:disabled,
+.pd-semestre-acoes select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* GRID PRINCIPAL */
+
+.pd-dashboard-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+}
+
+.pd-dashboard-grid > article {
+    min-width: 0;
+}
+
+/* LISTAGEM DE OFERTAS */
+
+.pd-ofertas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pd-oferta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #e1e7ef;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #294663;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        background 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.pd-oferta:hover {
+    border-color: #b9cde1;
+    background: #f8fafc;
+    box-shadow: 0 4px 12px rgb(25 45 68 / 5%);
+}
+
+.pd-oferta-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 9px;
+    background: #e8f0fa;
+    color: #35618e;
+}
+
+.pd-oferta-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.pd-oferta-info strong {
+    color: #192d44;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.pd-oferta-info > span {
+    color: #718096;
+    font-size: 11px;
+}
+
+.pd-oferta-info small {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    color: #55799d;
+    font-size: 11px;
+}
+
+.pd-oferta-final {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 10px;
+}
+
+.pd-oferta-final > svg {
+    color: #94a3b8;
+}
+
+/* STATUS DAS TURMAS */
+
+.pd-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #edf0f4;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pd-status.aberta {
+    background: #e8f0fa;
+    color: #35618e;
+}
+
+.pd-status.ativa {
+    background: #e6f5ee;
+    color: #23764b;
+}
+
+.pd-status.lotada {
+    background: #fff1db;
+    color: #a56b16;
+}
+
+.pd-status.cancelada {
+    background: #fce8e8;
+    color: #b23b3b;
+}
+
+.pd-status.encerrada {
+    background: #edf0f4;
+    color: #64748b;
+}
+
+/* BOTÃO VER TODAS */
+
+.pd-ver-todas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 43px;
+    margin-top: 5px;
+    padding: 12px 16px;
+    border: 1px solid #dce5ef;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #294663;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pd-ver-todas:hover {
+    border-color: #b9cde1;
+    background: #e8f0fa;
+}
+
+/* ORIENTAÇÕES */
+
+.pd-orientacao {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 17px;
+    border: 1px solid #dce8f4;
+    border-radius: 9px;
+    background: #edf4fb;
+    color: #35618e;
+}
+
+.pd-orientacao > svg {
+    flex-shrink: 0;
+}
+
+.pd-orientacao strong {
+    font-size: 13px;
+}
+
+.pd-orientacao p {
+    margin: 7px 0 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* REGRAS ACADÊMICAS */
+
+.pd-regras {
+    margin-top: 24px;
+    padding: 24px;
+    border: 1px solid #e1e7ef;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgb(25 45 68 / 3%);
+}
+
+.pd-regras-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+    color: #35618e;
+}
+
+.pd-regras-header > svg {
+    flex-shrink: 0;
+}
+
+.pd-regras-header h3 {
+    margin: 0 0 6px;
+    color: #192d44;
+    font-size: 17px;
+}
+
+.pd-regras-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.pd-regras-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.pd-regras-grid article {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 18px;
+    border: 1px solid #edf0f4;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.pd-regras-grid article > svg {
+    flex-shrink: 0;
+    color: #55799d;
+}
+
+.pd-regras-grid strong {
+    display: block;
+    color: #294663;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.pd-regras-grid p {
+    margin: 8px 0 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* ALERTAS */
+
+.pd-alerta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 16px;
+    border: 1px solid #efd3d3;
+    border-radius: 9px;
+    background: #fff0f0;
+    color: #b23b3b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pd-alerta svg {
+    flex-shrink: 0;
+}
+
+/* ANIMAÇÕES */
+
+.pd-spin {
+    animation: pd-girar 1s linear infinite;
+}
+
+@keyframes pd-girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ACESSIBILIDADE */
+
+.professor-layout button:focus-visible {
+    outline: 2px solid #729bc4;
+    outline-offset: 3px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1200px) {
+
+    .pd-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pd-regras-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .pd-semestre-bar {
+        padding: 17px;
+        gap: 16px;
+    }
+
+    .pd-semestre-acoes {
+        width: 100%;
+    }
+
+    .pd-semestre-acoes select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .pd-regras {
+        padding: 18px;
+    }
+
+    .pd-oferta {
+        padding: 13px;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .pd-oferta {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .pd-oferta-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .pd-oferta-info {
+        flex: 1;
+    }
+
+    .pd-oferta-final {
+        justify-content: space-between;
+        width: 100%;
+        padding-left: 48px;
+    }
+
+    .pd-semestre-info span {
+        font-size: 11px;
+    }
+
+    .pd-regras-grid article {
+        padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pd-spin {
+        animation: none;
+    }
+
+    .pd-oferta {
+        transition: none;
+    }
+}

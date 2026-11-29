@@ -1,3 +1,4 @@
+
 package com.example.backend.service;
 
 import com.example.backend.dto.AtualizacaoUsuarioDTO;
@@ -20,13 +21,19 @@ public class UsuarioService {
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
 
+    private final IdentificadorAcademicoService identificadorService;
+
     public UsuarioService(
             UsuarioRepository usuarioRepository,
-            PasswordEncoder passwordEncoder) {
+            PasswordEncoder passwordEncoder,
+            IdentificadorAcademicoService identificadorService) {
 
         this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = passwordEncoder;
+        this.identificadorService = identificadorService;
     }
+
+    // CADASTRAR USUÁRIO
 
     public Usuario cadastrar(Usuario usuario, String senha) {
 
@@ -42,10 +49,35 @@ public class UsuarioService {
             );
         }
 
-        usuario.setSenhaHash(passwordEncoder.encode(senha));
+        if (senha.length() < 8) {
+            throw new IllegalArgumentException(
+                    "A senha deve ter pelo menos 8 caracteres."
+            );
+        }
+
+        // Gerar identificadores automaticamente
+
+        if (usuario instanceof Aluno aluno) {
+
+            aluno.setNumeroMatricula(
+                    identificadorService.gerarMatriculaAluno()
+            );
+
+        } else if (usuario instanceof Professor professor) {
+
+            professor.setRegistro(
+                    identificadorService.gerarRegistroProfessor()
+            );
+        }
+
+        usuario.setSenhaHash(
+                passwordEncoder.encode(senha)
+        );
 
         return usuarioRepository.save(usuario);
     }
+
+    // LISTAR USUÁRIOS POR PERFIL
 
     public List<UsuarioResponseDTO> listarPorPerfil(
             PerfilUsuario perfil) {
@@ -56,6 +88,8 @@ public class UsuarioService {
                 .toList();
     }
 
+    // BUSCAR USUÁRIO POR ID
+
     public UsuarioResponseDTO buscarPorId(
             String id,
             PerfilUsuario perfil) {
@@ -64,6 +98,8 @@ public class UsuarioService {
 
         return converterParaDTO(usuario);
     }
+
+    // ATUALIZAR USUÁRIO
 
     public UsuarioResponseDTO atualizar(
             String id,
@@ -89,38 +125,43 @@ public class UsuarioService {
             );
         }
 
-        if (usuario instanceof Aluno aluno) {
-
-            if (dto.numeroMatricula() == null
-                    || dto.numeroMatricula().isBlank()) {
-
-                throw new IllegalArgumentException(
-                        "O número de matrícula é obrigatório."
-                );
-            }
-
-            aluno.setNumeroMatricula(
-                    dto.numeroMatricula().trim()
-            );
-
-        } else if (usuario instanceof Professor professor) {
-
-            if (dto.registro() == null
-                    || dto.registro().isBlank()) {
-
-                throw new IllegalArgumentException(
-                        "O registro do professor é obrigatório."
-                );
-            }
-
-            professor.setRegistro(dto.registro().trim());
-
-        } else {
+        if (!(usuario instanceof Aluno)
+                && !(usuario instanceof Professor)) {
 
             throw new IllegalArgumentException(
                     "Este perfil não permite atualização por esta operação."
             );
         }
+
+        // Impedir alteração da matrícula do aluno
+
+        if (usuario instanceof Aluno aluno) {
+
+            if (dto.numeroMatricula() != null
+                    && !dto.numeroMatricula().equals(
+                            aluno.getNumeroMatricula())) {
+
+                throw new IllegalArgumentException(
+                        "O número de matrícula não pode ser alterado."
+                );
+            }
+        }
+
+        // Impedir alteração do registro do professor
+
+        if (usuario instanceof Professor professor) {
+
+            if (dto.registro() != null
+                    && !dto.registro().equals(
+                            professor.getRegistro())) {
+
+                throw new IllegalArgumentException(
+                        "O registro do professor não pode ser alterado."
+                );
+            }
+        }
+
+        // Somente nome e e-mail podem ser atualizados
 
         usuario.setNome(nome);
         usuario.setEmail(email);
@@ -129,6 +170,8 @@ public class UsuarioService {
 
         return converterParaDTO(atualizado);
     }
+
+    // BUSCAR USUÁRIO E VALIDAR PERFIL
 
     private Usuario buscarUsuarioPorPerfil(
             String id,
@@ -148,6 +191,8 @@ public class UsuarioService {
 
         return usuario;
     }
+
+    // CONVERTER USUÁRIO PARA DTO
 
     private UsuarioResponseDTO converterParaDTO(Usuario usuario) {
 

@@ -49,7 +49,7 @@ public class AlunoOfertaService {
         );
     }
 
-    private OfertaAlunoDTO converterParaDTO(OfertaDisciplina oferta) {
+    public OfertaAlunoDTO converterParaDTO(OfertaDisciplina oferta) {
 
         Disciplina disciplina = disciplinaRepository
                 .findById(oferta.getDisciplinaId())

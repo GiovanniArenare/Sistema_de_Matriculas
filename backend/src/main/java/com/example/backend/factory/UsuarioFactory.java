@@ -1,3 +1,4 @@
+
 package com.example.backend.factory;
 
 import com.example.backend.dto.CadastroUsuarioDTO;
@@ -18,20 +19,23 @@ public class UsuarioFactory {
         switch (dto.perfil()) {
 
             case ALUNO -> {
-                Aluno aluno = new Aluno();
-                aluno.setNumeroMatricula(dto.numeroMatricula());
-                usuario = aluno;
+
+                usuario = new Aluno();
             }
 
             case PROFESSOR -> {
-                Professor professor = new Professor();
-                professor.setRegistro(dto.registro());
-                usuario = professor;
+
+                usuario = new Professor();
             }
 
             case SECRETARIA -> {
+
                 Secretaria secretaria = new Secretaria();
-                secretaria.setRegistroFuncional(dto.registroFuncional());
+
+                secretaria.setRegistroFuncional(
+                        dto.registroFuncional()
+                );
+
                 usuario = secretaria;
             }
 

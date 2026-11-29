@@ -2,7 +2,7 @@
 
 ---
 
-# 🏷️ Sistema_de_Matriculas 👨‍💻
+# 🏷️ Matrícula Fácil 👨‍💻
 
 > [!NOTE]
 > Breve descrição do projeto. **Foque no principal valor/benefício.**  

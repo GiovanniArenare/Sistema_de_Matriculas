@@ -1,3 +1,4 @@
+
 package com.example.backend.config;
 
 import java.util.List;
@@ -47,7 +48,6 @@ public class SecurityConfig {
         ));
 
         configuration.setAllowCredentials(true);
-
         configuration.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source =
@@ -63,18 +63,17 @@ public class SecurityConfig {
             throws Exception {
 
         http
-            // Integração do CORS com Spring Security
             .cors(cors -> cors
                 .configurationSource(corsConfigurationSource())
             )
 
             .authorizeHttpRequests(auth -> auth
 
-                // Cadastro público somente de alunos
+                // Cadastro de alunos exclusivo da Secretaria
                 .requestMatchers(
                     HttpMethod.POST,
                     "/api/usuarios/alunos"
-                ).permitAll()
+                ).hasRole("SECRETARIA")
 
                 .requestMatchers("/error").permitAll()
 
@@ -90,16 +89,13 @@ public class SecurityConfig {
                 .requestMatchers("/api/alunos/**")
                     .hasRole("ALUNO")
 
-                // Demais endpoints
                 .anyRequest().authenticated()
             )
 
-            // API sem sessão de autenticação
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )
 
-            // Configuração temporária para API HTTP Basic
             .csrf(csrf -> csrf
                 .ignoringRequestMatchers("/api/**")
             )

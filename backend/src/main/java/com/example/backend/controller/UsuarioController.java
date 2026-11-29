@@ -1,8 +1,10 @@
+
 package com.example.backend.controller;
 
 import com.example.backend.dto.CadastroUsuarioDTO;
 import com.example.backend.factory.UsuarioFactory;
 import com.example.backend.model.Usuario;
+import com.example.backend.model.Aluno;
 import com.example.backend.model.enums.PerfilUsuario;
 import com.example.backend.service.UsuarioService;
 
@@ -34,6 +36,7 @@ public class UsuarioController {
             @Valid @RequestBody CadastroUsuarioDTO dto) {
 
         if (dto.perfil() != PerfilUsuario.ALUNO) {
+
             return ResponseEntity
                     .badRequest()
                     .body(Map.of(
@@ -41,20 +44,11 @@ public class UsuarioController {
                     ));
         }
 
-        if (dto.numeroMatricula() == null
-                || dto.numeroMatricula().isBlank()) {
-
-            return ResponseEntity
-                    .badRequest()
-                    .body(Map.of(
-                            "erro", "O número de matrícula é obrigatório."
-                    ));
-        }
-
         try {
+
             Usuario usuario = usuarioFactory.criar(dto);
 
-            Usuario salvo = usuarioService.cadastrar(
+            Aluno salvo = (Aluno) usuarioService.cadastrar(
                     usuario,
                     dto.senha()
             );
@@ -65,7 +59,8 @@ public class UsuarioController {
                             "mensagem", "Aluno cadastrado com sucesso!",
                             "id", salvo.getId(),
                             "nome", salvo.getNome(),
-                            "email", salvo.getEmail()
+                            "email", salvo.getEmail(),
+                            "numeroMatricula", salvo.getNumeroMatricula()
                     ));
 
         } catch (IllegalArgumentException e) {

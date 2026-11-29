@@ -1,0 +1,443 @@
+
+/* INDICADORES */
+
+.periodos-page .periodos-indicadores {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.periodos-page .professores-indicador-icon.roxo {
+    background: #f0eafa;
+    color: #7953b4;
+}
+
+.periodos-page .professores-indicador-icon.cinza {
+    background: #edf0f4;
+    color: #64748b;
+}
+
+/* FILTROS */
+
+.periodos-filtros {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0 24px 22px;
+}
+
+.periodos-filtros .professores-busca {
+    flex: 1;
+    min-width: 220px;
+    max-width: 420px;
+}
+
+.periodos-select {
+    min-height: 41px;
+    padding: 10px 32px 10px 12px;
+    border: 1px solid #dce5ef;
+    border-radius: 8px;
+    background: white;
+    color: #52657b;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+}
+
+.periodos-select:focus {
+    border-color: #729bc4;
+    box-shadow: 0 0 0 3px #e8f0fa;
+}
+
+/* TABELA */
+
+.periodos-page .periodos-table {
+    min-width: 800px;
+}
+
+.periodos-page .periodos-table th,
+.periodos-page .periodos-table td {
+    padding: 18px 24px;
+}
+
+/* DATAS */
+
+.periodos-data {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.periodos-data strong {
+    color: #294663;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.periodos-data span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #718096;
+    font-size: 11px;
+}
+
+/* STATUS */
+
+.periodos-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.periodos-status-ponto {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.periodos-status.futuro {
+    background: #f0eafa;
+    color: #7953b4;
+}
+
+.periodos-status.aberto {
+    background: #e6f5ee;
+    color: #23764b;
+}
+
+.periodos-status.expirado {
+    background: #fff2db;
+    color: #9a641b;
+}
+
+.periodos-status.encerrado {
+    background: #edf0f4;
+    color: #64748b;
+}
+
+/* AÇÕES */
+
+.periodos-encerrar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border: 1px solid #efd3d3;
+    border-radius: 7px;
+    background: white;
+    color: #b23b3b;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background 180ms ease,
+        border-color 180ms ease;
+}
+
+.periodos-encerrar:hover {
+    background: #fff0f0;
+    border-color: #dcaaaa;
+}
+
+.periodos-encerrar:focus-visible {
+    outline: 2px solid #b23b3b;
+    outline-offset: 3px;
+}
+
+.periodos-sem-acao {
+    color: #718096;
+    font-size: 11px;
+}
+
+/* AVISOS */
+
+.periodos-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 16px;
+    border: 1px solid #eedbb8;
+    border-radius: 9px;
+    background: #fff8e9;
+    color: #94621c;
+}
+
+.periodos-aviso > svg {
+    flex-shrink: 0;
+}
+
+.periodos-aviso strong {
+    display: block;
+    font-size: 13px;
+}
+
+.periodos-aviso p {
+    margin: 6px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* REGRAS ACADÊMICAS */
+
+.periodos-regras {
+    margin-top: 24px;
+    padding: 24px;
+    border: 1px solid #e1e7ef;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 4px 15px rgb(25 45 68 / 3%);
+}
+
+.periodos-regras-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    color: #35618e;
+}
+
+.periodos-regras-header h3 {
+    margin: 0;
+    color: #192d44;
+    font-size: 15px;
+}
+
+.periodos-regras-header p {
+    margin: 6px 0 0;
+    color: #718096;
+    font-size: 11px;
+}
+
+.periodos-regras-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.periodos-regras-grid article {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 18px;
+    border: 1px solid #e6ebf2;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #35618e;
+}
+
+.periodos-regras-grid article > svg {
+    flex-shrink: 0;
+}
+
+.periodos-regras-grid strong {
+    color: #294663;
+    font-size: 12px;
+}
+
+.periodos-regras-grid p {
+    margin: 7px 0 0;
+    color: #718096;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* FORMULÁRIO */
+
+.periodos-input-data {
+    min-width: 0;
+}
+
+.periodos-input-data input {
+    width: 100%;
+    min-width: 0;
+    color-scheme: light;
+    font-family: inherit;
+}
+
+.periodos-input-data input::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.65;
+}
+
+/* MODAL */
+
+.periodos-page .professores-overlay {
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.periodos-page .professores-modal {
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+}
+
+/* CONFIRMAÇÃO DE ENCERRAMENTO */
+
+.periodos-modal-confirmacao {
+    width: min(100%, 540px);
+}
+
+.periodos-modal-alerta-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #fff0f0;
+    color: #b23b3b;
+}
+
+.periodos-confirmacao-texto {
+    margin: 0;
+    color: #52657b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.periodos-confirmacao-texto strong {
+    color: #192d44;
+}
+
+.periodos-confirmacao-detalhes {
+    padding: 18px;
+    border: 1px solid #e1e7ef;
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+.periodos-confirmacao-detalhes > strong {
+    color: #294663;
+    font-size: 13px;
+}
+
+.periodos-confirmacao-detalhes ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px 0 0;
+    padding-left: 20px;
+    color: #52657b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.periodos-modal-confirmacao .periodos-aviso {
+    margin-bottom: 0;
+}
+
+.periodos-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 12px 17px;
+    border: 1px solid #b23b3b;
+    border-radius: 8px;
+    background: #b23b3b;
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 180ms ease;
+}
+
+.periodos-danger:hover {
+    background: #962d2d;
+}
+
+.periodos-danger:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.periodos-danger:focus-visible {
+    outline: 2px solid #b23b3b;
+    outline-offset: 3px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+
+    .periodos-page .periodos-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .periodos-regras-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .periodos-filtros {
+        padding: 0 18px 18px;
+    }
+
+    .periodos-filtros .professores-busca {
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+    .periodos-select {
+        flex: 1;
+    }
+
+    .periodos-regras {
+        padding: 18px;
+    }
+
+    .periodos-page .professores-panel-header {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .periodos-page .periodos-indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .periodos-filtros {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .periodos-filtros .professores-busca,
+    .periodos-select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .periodos-page .professores-overlay {
+        padding: 12px;
+    }
+
+    .periodos-page .professores-modal {
+        max-height: calc(100dvh - 24px);
+    }
+
+    .periodos-modal-confirmacao .professores-modal-footer {
+        flex-direction: column;
+    }
+
+    .periodos-modal-confirmacao .professores-modal-footer button {
+        width: 100%;
+    }
+}

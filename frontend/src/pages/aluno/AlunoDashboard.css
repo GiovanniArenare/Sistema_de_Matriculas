@@ -1,0 +1,416 @@
+
+/* SEMESTRE ACADÊMICO */
+
+.aluno-semestre-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+    padding: 20px 24px;
+    border: 1px solid #e1e7ef;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgb(25 45 68 / 3%);
+}
+
+.aluno-semestre-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.aluno-semestre-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #e8f0fa;
+    color: #35618e;
+}
+
+.aluno-semestre-info strong {
+    display: block;
+    color: #192d44;
+    font-size: 14px;
+}
+
+.aluno-semestre-info span {
+    display: block;
+    margin-top: 6px;
+    color: #718096;
+    font-size: 12px;
+}
+
+.aluno-semestre-acoes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.aluno-semestre-acoes select {
+    min-width: 160px;
+    max-width: 100%;
+    min-height: 42px;
+    padding: 10px 32px 10px 14px;
+    border: 1px solid #dce5ef;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #294663;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+}
+
+.aluno-semestre-acoes select:focus {
+    border-color: #729bc4;
+    box-shadow: 0 0 0 3px #e8f0fa;
+}
+
+.aluno-semestre-acoes select:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* ATUALIZAÇÃO */
+
+.aluno-refresh {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: 1px solid #dce5ef;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #35618e;
+    cursor: pointer;
+    transition: background 180ms ease;
+}
+
+.aluno-refresh:hover {
+    background: #eaf1f9;
+}
+
+.aluno-refresh:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.aluno-spin {
+    animation: aluno-girar 1s linear infinite;
+}
+
+@keyframes aluno-girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* INDICADORES */
+
+.aluno-layout .indicador-valor {
+    overflow-wrap: anywhere;
+}
+
+.aluno-layout .secretaria-indicador:last-child .indicador-valor {
+    font-size: 24px;
+}
+
+/* ALERTAS */
+
+.aluno-alerta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 16px;
+    border: 1px solid #efd3d3;
+    border-radius: 9px;
+    background: #fff0f0;
+    color: #b23b3b;
+    font-size: 13px;
+}
+
+.aluno-alerta svg {
+    flex-shrink: 0;
+}
+
+/* PERÍODO DE MATRÍCULA */
+
+.aluno-periodo {
+    padding: 24px;
+}
+
+.aluno-periodo-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.aluno-periodo-topo > div > span {
+    color: #55799d;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.aluno-periodo-topo h2 {
+    margin: 8px 0 0;
+    color: #192d44;
+    font-size: 25px;
+    overflow-wrap: anywhere;
+}
+
+/* STATUS */
+
+.aluno-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.aluno-status > span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.aluno-status.aberto {
+    background: #e6f5ee;
+    color: #23764b;
+}
+
+.aluno-status.futuro {
+    background: #f0eafa;
+    color: #7953b4;
+}
+
+.aluno-status.expirado {
+    background: #fff2db;
+    color: #9a641b;
+}
+
+.aluno-status.encerrado,
+.aluno-status.indisponivel {
+    background: #edf0f4;
+    color: #64748b;
+}
+
+/* DATAS DO PERÍODO */
+
+.aluno-periodo-datas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.aluno-periodo-datas > div {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #e1e7ef;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #35618e;
+}
+
+.aluno-periodo-datas svg {
+    flex-shrink: 0;
+}
+
+.aluno-periodo-datas span {
+    display: block;
+    margin-bottom: 8px;
+    color: #718096;
+    font-size: 11px;
+}
+
+.aluno-periodo-datas strong {
+    display: block;
+    color: #294663;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* AVISO DO PERÍODO */
+
+.aluno-periodo-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid #dce8f4;
+    border-radius: 9px;
+    background: #edf4fb;
+    color: #35618e;
+}
+
+.aluno-periodo-aviso svg {
+    flex-shrink: 0;
+}
+
+.aluno-periodo-aviso p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* ACESSO RÁPIDO */
+
+.aluno-layout .secretaria-atalho:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.aluno-layout .secretaria-atalho:disabled:hover {
+    background: transparent;
+}
+
+/* REGRAS DE MATRÍCULA */
+
+.aluno-regras {
+    margin-top: 24px;
+    padding: 24px;
+    border: 1px solid #e1e7ef;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgb(25 45 68 / 3%);
+}
+
+.aluno-regras-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    color: #35618e;
+}
+
+.aluno-regras-header h3 {
+    margin: 0;
+    color: #192d44;
+    font-size: 15px;
+}
+
+.aluno-regras-header p {
+    margin: 6px 0 0;
+    color: #718096;
+    font-size: 11px;
+}
+
+.aluno-regras-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.aluno-regras-grid article {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 18px;
+    border: 1px solid #e6ebf2;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #35618e;
+}
+
+.aluno-regras-grid article > svg {
+    flex-shrink: 0;
+}
+
+.aluno-regras-grid strong {
+    color: #294663;
+    font-size: 12px;
+}
+
+.aluno-regras-grid p {
+    margin: 7px 0 0;
+    color: #718096;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1200px) {
+
+    .aluno-layout .aluno-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1100px) {
+
+    .aluno-regras-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .aluno-semestre-bar {
+        padding: 18px;
+    }
+
+    .aluno-semestre-acoes {
+        width: 100%;
+    }
+
+    .aluno-semestre-acoes select {
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .aluno-periodo {
+        padding: 18px;
+    }
+
+    .aluno-regras {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .aluno-periodo-datas {
+        grid-template-columns: 1fr;
+    }
+
+    .aluno-periodo-topo h2 {
+        font-size: 22px;
+    }
+
+    .aluno-semestre-info span {
+        line-height: 1.6;
+    }
+
+    .aluno-regras-grid article {
+        padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .aluno-spin {
+        animation: none;
+    }
+}
